@@ -93,12 +93,13 @@ add_upgrade_keep() {
 # 把自动备份与过滤规则订阅的时间表写进 /etc/crontabs/root。
 # 只维护带 luci-app-adguardhome: 标记的行，关闭时逐条摘掉，不动用户自己的 cron。
 sync_cron() {
-    local bmode bint fmode cronf=/etc/crontabs/root
+    local bmode bint fmode srv cronf=/etc/crontabs/root
 
     config_load AdGuardHome
     config_get_bool bmode AdGuardHome backup_enabled 0
     config_get bint AdGuardHome backup_interval 7
     config_get_bool fmode AdGuardHome filter_sync 0
+    config_get_bool srv AdGuardHome enabled 0
 
     case "$bint" in *[!0-9]*|"") bint=7 ;; esac
     [ "$bint" -ge 1 ] && [ "$bint" -le 31 ] || bint=7
@@ -108,7 +109,8 @@ sync_cron() {
     grep -v 'luci-app-adguardhome:' "$cronf" > "${cronf}.agh" 2>/dev/null
     mv -f "${cronf}.agh" "$cronf"
 
-    if [ "$bmode" = "1" ]; then
+    # 服务没启用时没有可备份的运行核心，不建备份定时
+    if [ "$bmode" = "1" ] && [ "$srv" = "1" ]; then
         printf '0 4 */%s * * /usr/share/AdGuardHome/auto_backup.sh # luci-app-adguardhome:auto-backup\n' "$bint" >> "$cronf"
     fi
     if [ "$fmode" = "1" ]; then

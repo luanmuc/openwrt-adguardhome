@@ -7,7 +7,7 @@ AdGuard Home 的内核包与 LuCI 面板，供 ImmortalWrt / OpenWrt 构建时�
 | 包 | 版本 | 说明 |
 |---|---|---|
 | `adguardhome` | 1.0.0 | 内核。裁剪版：只装二进制与 `/etc/sysctl.d/50-adguardhome.conf`，不装 init/config/conffiles，服务统一由面板的 init 管，避免两套抢 53 端口 |
-| `luci-app-adguardhome-tk` | 2.8.0 | 面板。含 init、nft 劫持模板、ucode 后端、前端页面，自带 82 项回归测试 |
+| `luci-app-adguardhome-tk` | 2.8.0 | 面板。含 init、nft 劫持模板、ucode 后端、前端页面，自带 84 项回归测试 |
 
 两者是一套：只装面板没内核起不来，只装内核没有服务脚本和界面。
 
@@ -41,9 +41,10 @@ src-git adguardhome https://github.com/luanmuc/openwrt-adguardhome.git
 
 两项默认关闭，由 `/etc/crontabs/root` 里带 `luci-app-adguardhome:` 标记的行调度：
 
-- **定时备份**：`backup_enabled=1`、`backup_interval`（天），每 N 天 04:00 备份核心与配置
+- **定时备份**：`backup_enabled=1`、`backup_interval`（天），每 N 天 04:00 备份核心与配置；
+  服务本身没启用时不登记该定时（没有运行中的核心可备份）
 - **过滤规则订阅刷新**：`filter_sync=1` + `list filter_url`，每天 04:30 重写 yaml 的 `filters:` 段；
-  只托管列表里的地址，界面手加的条目原样保留
+  只托管列表里的地址，界面手加的条目原样保留（`filters: []` 空列表、非 2 空格缩进都能正确合并）
 
 接口粒度劫持：`list lan_ifname` 填 `br-lan` 后，只有该接口的 53 被劫持，
 guest / IoT 等 zone 走原上游。
@@ -55,7 +56,7 @@ cd luci-app-adguardhome-tk
 bash scripts/test.sh unit
 ```
 
-共 82 项（60 项上游 + 本仓新增 22 项）。依赖 `node` 22+、`python3`、`busybox`、`hexdump`。
+共 84 项（上游用例 + 本仓新增回归）。依赖 `node` 22+、`python3`、`busybox`、`hexdump`。
 
 ## 本地改动
 

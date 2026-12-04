@@ -131,6 +131,35 @@ class FilterSyncTest(unittest.TestCase):
         self.assertEqual(len(backups), 1)
         self.assertEqual(backups[0].read_text(encoding="utf-8"), YAML)
 
+    def test_empty_list_block_gets_replaced(self):
+        # AdGuardHome 第一次启用时写的是 filters: []，原实现匹配不到、静默不生效
+        (self.work / "config.yaml").write_text(
+            "filters: []\nwhitelist_filters: []\ndns:\n  port: 3053\n", encoding="utf-8"
+        )
+        self.assertEqual(self.run_sync().returncode, 0)
+        entries = self.entries()
+        self.assertEqual(
+            [e["url"] for e in entries],
+            ["https://anti-ad.net/easylist.txt", "https://adrules.top/dns.txt"],
+        )
+        text = (self.work / "config.yaml").read_text(encoding="utf-8")
+        self.assertIn("  port: 3053", text)
+
+    def test_deeper_indented_entries_are_kept(self):
+        # 手写的 4 空格缩进也要能解析，否则保留条目会被当成不存在而丢掉
+        (self.work / "config.yaml").write_text(
+            "filters:\n"
+            "    - enabled: true\n"
+            "      url: https://manual2.example.com/x.txt\n"
+            "      name: Deep Indent\n"
+            "whitelist_filters: []\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(self.run_sync().returncode, 0)
+        manual = [e for e in self.entries() if "manual2" in e["url"]]
+        self.assertEqual(len(manual), 1, self.entries())
+        self.assertEqual(manual[0]["name"], "Deep Indent")
+
 
 if __name__ == "__main__":
     unittest.main()

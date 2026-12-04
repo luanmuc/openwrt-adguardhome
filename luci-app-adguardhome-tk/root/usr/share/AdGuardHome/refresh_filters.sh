@@ -92,14 +92,14 @@ awk '
 /^filters:[[:space:]]*$/ { inf = 1; next }
 inf && /^[a-zA-Z_]/ { inf = 0 }
 inf {
-    if ($0 ~ /^  - enabled:/) {
+    if ($0 ~ /^[[:space:]]*-[[:space:]]*enabled:/) {
         if (u != "") { print e "\t" u "\t" n; u = ""; n = "" }
         e = $0
-        sub(/^  - enabled:[[:space:]]*/, "", e)
+        sub(/^[[:space:]]*-[[:space:]]*enabled:[[:space:]]*/, "", e)
         next
     }
-    if ($0 ~ /^    url:/) { u = $0; sub(/^    url:[[:space:]]*/, "", u); next }
-    if ($0 ~ /^    name:/) { n = $0; sub(/^    name:[[:space:]]*/, "", n); next }
+    if ($0 ~ /^[[:space:]]*url:/) { u = $0; sub(/^[[:space:]]*url:[[:space:]]*/, "", u); next }
+    if ($0 ~ /^[[:space:]]*name:/) { n = $0; sub(/^[[:space:]]*name:[[:space:]]*/, "", n); next }
 }
 END { if (u != "") print e "\t" u "\t" n }
 ' "$configpath" > "$existing"
@@ -127,7 +127,7 @@ BEGIN { skip = 0; done = 0 }
 skip {
     if ($0 ~ /^[a-zA-Z_]/) { skip = 0 } else { next }
 }
-!skip && !done && $0 == "filters:" {
+!skip && !done && $0 ~ /^filters:[[:space:]]*(\[[[:space:]]*\])?[[:space:]]*$/ {
     print "filters:"
     while ((getline line < urls) > 0) print line
     close(urls)

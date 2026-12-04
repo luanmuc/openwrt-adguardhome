@@ -3,6 +3,8 @@
 # 由 /etc/crontabs/root 中带 luci-app-adguardhome:auto-backup 标记的行触发。
 
 [ "$(uci -q get AdGuardHome.AdGuardHome.backup_enabled)" = "1" ] || exit 0
+# 服务关着时没有可备份的运行核心，跳过以免每天刷一条失败日志
+[ "$(uci -q get AdGuardHome.AdGuardHome.enabled)" = "1" ] || exit 0
 [ -x /usr/share/AdGuardHome/update_core.sh ] || exit 1
 
 /usr/share/AdGuardHome/update_core.sh backup
