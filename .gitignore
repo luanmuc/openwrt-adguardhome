@@ -1,0 +1,5 @@
+*.bak
+*.ipk
+*.apk
+*.tar.gz
+dist/

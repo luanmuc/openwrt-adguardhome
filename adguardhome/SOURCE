@@ -1,0 +1,5 @@
+url: https://github.com/immortalwrt/packages.git
+path: net/adguardhome
+ref: master
+commit: 7a34fbb3596b47fd6d6438263f2d3d578c8f5c7c
+note: 本地裁剪 1 处。删掉 files/adguardhome.init、adguardhome.conf、adguardhome.defaults、adguardhome.json(capabilities)，Makefile 里去掉对应 install 行、conffiles 段和 USERID。只保留二进制 + /etc/sysctl.d/50-adguardhome.conf（QUIC 用的大 UDP 缓冲）。服务统一由 luci-app-adguardhome-tk 的 /etc/init.d/AdGuardHome 管，避免两套抢 53。另：include 由 ../../lang/golang/golang-package.mk 改为 $(TOPDIR)/feeds/packages/...（本仓层级不同）。编译需 golang/host，已登记在 builddeps.txt。

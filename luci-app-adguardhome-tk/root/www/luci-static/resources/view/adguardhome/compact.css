@@ -1,0 +1,442 @@
+/* Scoped to the settings and log cards; shared status badges keep their layout. */
+.agh-compact-card {
+	margin-bottom: 0.75rem;
+}
+.agh-base-card {
+	position: relative;
+}
+.agh-plugin-version {
+	--agh-version-inset: 14px;
+	position: absolute;
+	right: var(--agh-version-inset);
+	bottom: 0;
+	display: flex;
+	height: var(--agh-version-inset);
+	font-size: calc(var(--agh-version-inset) * 0.65);
+	font-weight: 400;
+	line-height: 1;
+	white-space: nowrap;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+@media (max-width: 600px) {
+	.agh-plugin-version {
+		--agh-version-inset: 12px;
+	}
+}
+.agh-plugin-version a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	font: inherit;
+	color: inherit;
+	opacity: 0.7;
+	text-decoration: none;
+}
+.agh-plugin-version a::before {
+	content: '';
+	width: 1em;
+	height: 1em;
+	background-color: currentColor;
+	-webkit-mask: url("github.svg") center / contain no-repeat;
+	mask: url("github.svg") center / contain no-repeat;
+}
+.agh-plugin-version a:hover,
+.agh-plugin-version a:focus-visible {
+	color: #3479ed;
+	opacity: 1;
+	text-decoration: none;
+}
+.agh-plugin-version a:focus-visible {
+	outline: 1px solid currentColor;
+	border-radius: 2px;
+}
+.agh-compact-card .cbi-value {
+	margin-bottom: 0;
+	padding-top: 0.35rem;
+	padding-bottom: 0.35rem;
+}
+.agh-compact-card .cbi-value-description {
+	margin-top: 0.25rem;
+}
+.agh-compact-card .agh-toolbar {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.5rem 0.75rem;
+}
+.agh-compact-card .agh-toolbar > * {
+	margin: 0;
+}
+.agh-compact-card .agh-update-content {
+	width: 100%;
+	max-width: 40rem;
+	min-width: 0;
+}
+.agh-upload-digest {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.25rem;
+}
+.agh-upload-digest > input {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+}
+.agh-compact-card .agh-update-options {
+	align-items: center;
+	gap: 0.35rem;
+	width: auto;
+	margin: 0.5rem 0 0;
+	padding: 0;
+	float: none;
+}
+.agh-compact-card .agh-update-options input[type="checkbox"] {
+	position: static;
+	flex: 0 0 auto;
+	margin: 0;
+}
+.agh-compact-card textarea.agh-update-log {
+	width: 100%;
+	height: 10rem;
+	min-height: 6rem;
+	box-sizing: border-box;
+	resize: vertical;
+	margin: 0.35rem 0 0;
+}
+.agh-log-view {
+	padding: 0.6em;
+}
+.agh-log-view textarea {
+	display: block;
+	width: 100%;
+	height: clamp(12rem, 32vh, 20rem);
+	min-height: 10rem;
+	box-sizing: border-box;
+	resize: vertical;
+	margin: 0 0 0.6em;
+}
+
+.agh-manual-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.5rem 1rem;
+	padding: 0;
+}
+.agh-compact-card .agh-password-controls label {
+	float: none;
+	width: auto;
+	padding: 0;
+}
+.agh-compact-card .agh-password-controls input {
+	width: 14rem;
+	max-width: 100%;
+	min-width: 0;
+}
+
+.agh-manual-card {
+	padding: 0.6em;
+}
+.agh-editor-wrap {
+	margin: 0 0 0.6em;
+}
+.agh-config-actions {
+	margin-left: auto;
+}
+
+/* Keep the base card heading in the theme's original position. */
+.agh-base-card .cbi-section-node {
+	margin: 0;
+	padding: 0.6em;
+}
+.agh-log-view .agh-log-controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.6em 1.2em;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+}
+.agh-log-view .agh-log-toggles {
+	justify-content: flex-start;
+	flex: 0 1 auto;
+}
+.agh-log-view .agh-log-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 0.6em 1.2em;
+	flex: 0 1 auto;
+	min-width: 0;
+	margin-left: auto;
+}
+.agh-log-view .agh-log-actions > .cbi-value {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	flex: 0 1 auto;
+	gap: 0.5em;
+	width: auto;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.agh-log-view .agh-log-actions .cbi-value-title {
+	float: none;
+	flex: 0 0 auto;
+	width: auto;
+	margin: 0;
+	padding: 0;
+}
+.agh-log-view .agh-log-actions .cbi-value-field {
+	flex: 0 1 auto;
+	width: auto;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+.agh-log-view .agh-log-actions .cbi-value-field input {
+	width: 22em;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+.agh-log-controls .agh-toolbar > span:empty {
+	display: none;
+}
+
+.agh-backup-content {
+	padding: 0.75rem 1.25rem 1.2rem;
+}
+.agh-backup-summary > .agh-backup-description {
+	margin: 0;
+	padding: 0;
+}
+.agh-backup-status:not(:empty) {
+	display: block;
+	margin-top: 0.4rem;
+}
+.agh-backup-layout {
+	display: grid;
+	grid-template-columns: fit-content(32rem) [core] minmax(0, 1fr) [config] minmax(0, 1fr) [both] max-content [delete] max-content;
+	width: max-content;
+	max-width: 100%;
+	margin-top: 0.65rem;
+	column-gap: 0.65rem;
+}
+.agh-backup-row,
+.agh-backup-layout > .agh-backup-timeline {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+}
+.agh-backup-content .agh-backup-row {
+	align-items: center;
+	padding-left: 1.4rem;
+}
+.agh-backup-row > [data-action$="-core"] {
+	grid-column: core;
+}
+.agh-backup-row > [data-action$="-config"] {
+	grid-column: config;
+}
+.agh-backup-row > [data-action="restore-both"] {
+	grid-column: both;
+}
+.agh-backup-row > [data-action="delete"] {
+	grid-column: delete;
+}
+.agh-backup-row > .agh-backup-unavailable {
+	visibility: hidden;
+}
+.agh-backup-row > .cbi-button:disabled {
+	filter: grayscale(1);
+	cursor: not-allowed;
+}
+.agh-backup-row > .cbi-button {
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+	box-sizing: border-box;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	align-self: stretch;
+}
+.agh-backup-toolbar > .cbi-button {
+	align-self: center;
+}
+.agh-backup-layout > .agh-backup-timeline {
+	list-style: none;
+	margin: 0.45rem 0 0;
+	padding: 0;
+}
+.agh-backup-layout > .agh-backup-timeline:empty {
+	display: none;
+}
+.agh-backup-entry {
+	position: relative;
+	padding: 0.55rem 0;
+	list-style: none;
+}
+.agh-backup-entry + .agh-backup-entry {
+	border-top: 1px solid rgba(128, 128, 128, 0.15);
+}
+.agh-backup-entry:hover,
+.agh-backup-entry:focus-within {
+	background-color: rgba(128, 128, 128, 0.08);
+}
+.agh-backup-entry::before,
+.agh-backup-entry::after {
+	content: '';
+	position: absolute;
+	background-color: currentColor;
+}
+.agh-backup-entry::before {
+	left: 0.25rem;
+	width: 1px;
+	top: 0;
+	bottom: 0;
+	opacity: 0.24;
+}
+.agh-backup-entry:first-child::before {
+	top: 50%;
+}
+.agh-backup-entry:last-child::before {
+	bottom: 50%;
+}
+.agh-backup-entry::after {
+	left: 0.03rem;
+	top: 50%;
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	transform: translateY(-50%);
+}
+.agh-backup-info,
+.agh-backup-entry-header,
+.agh-backup-files {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.35rem 0.55rem;
+}
+.agh-backup-entry time {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.agh-backup-info {
+	min-width: 0;
+}
+.agh-backup-source::before {
+	content: '';
+	display: inline-block;
+	width: 0.22rem;
+	height: 0.22rem;
+	margin-right: 0.55rem;
+	border-radius: 50%;
+	background: currentColor;
+	vertical-align: middle;
+}
+.agh-backup-file {
+	display: inline-block;
+	border-radius: 0.3rem;
+	padding: 0.1rem 0.45rem;
+	background: rgba(128, 128, 128, 0.14);
+	overflow-wrap: anywhere;
+}
+.agh-backup-empty {
+	opacity: 0.8;
+	margin: 1.35rem 0 0.2rem;
+}
+@media (max-width: 760px) {
+	.agh-backup-content {
+		padding: 0.75rem;
+	}
+	.agh-backup-layout {
+		grid-template-columns: [core] minmax(0, 1fr) [config] minmax(0, 1fr) [both] max-content [delete] max-content;
+		width: 100%;
+		max-width: 30rem;
+		column-gap: 0.5rem;
+	}
+	.agh-backup-content .agh-backup-row {
+		row-gap: 0.5rem;
+		padding-left: 1.1rem;
+	}
+	.agh-backup-info {
+		grid-column: 1 / -1;
+	}
+}
+@media (max-width: 480px) {
+	.agh-backup-layout {
+		grid-template-columns: [core] minmax(0, 1fr) [config] minmax(0, 1fr) [delete] max-content;
+	}
+	.agh-backup-row > [data-action="restore-both"] {
+		grid-column: core / delete;
+	}
+}
+
+.agh-release-badge {
+	position: relative;
+	cursor: pointer;
+	font: inherit;
+	background: #e0f2fe;
+	border-color: #7dd3fc;
+	color: #075985;
+}
+.agh-release-badge.agh-unread::after {
+	content: '';
+	position: absolute;
+	top: -2px;
+	right: 1px;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #dc2626;
+}
+.modal.agh-release-dialog {
+	max-width: 34rem;
+}
+.agh-release-versions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.55rem;
+	font-variant-numeric: tabular-nums;
+}
+.agh-release-versions > strong {
+	padding: 0.1em 0.65em;
+	border-radius: 1em;
+	background: rgba(54, 155, 133, 0.18);
+}
+.modal .agh-release-summary {
+	line-height: 1.65;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+.modal.agh-release-dialog .agh-release-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid rgba(128, 128, 128, 0.22);
+}
+.agh-release-actions > a {
+	margin-right: auto;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+.modal.agh-release-dialog .right.agh-release-actions > button.btn {
+	flex: none;
+	margin: 0;
+}
+.agh-release-summary:empty {
+	display: none;
+}

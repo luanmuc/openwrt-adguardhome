@@ -1,0 +1,28 @@
+
+config AdGuardHome 'AdGuardHome'
+	option enabled '0'
+	option httpport '3000'
+	# dnsmasq-upstream：dnsmasq 继续监听 53，AdGuardHome 用 3053 做上游，
+	# 两者不争端口；.lan 与 DHCP 主机名解析也不会丢。
+	# 改成 'redirect' 会由 nft 劫持 53，改成 'exchange' 会直接换端口。
+	option redirect 'dnsmasq-upstream'
+	option configpath '/etc/AdGuardHome.yaml'
+	option workdir '/tmp/AdGuardHome'
+	option logfile '/tmp/AdGuardHome.log'
+	option verbose '0'
+	option binpath '/usr/bin/AdGuardHome'
+	list wan_ifname 'eth0'
+	# 只劫持指定接口的 53（留空=所有接口，仅排除上面列出的 wan）。
+	# 有 guest / IoT 等旁路 zone 时把 br-lan 填进来，其它 zone 就不受影响：
+	# list lan_ifname 'br-lan'
+
+	# 定时自动备份核心与配置，间隔单位是天（1-31）
+	option backup_enabled '0'
+	option backup_interval '7'
+
+	# 过滤规则订阅自动更新：开启后每天按下面列表重写配置里的 filters 段。
+	# 每项格式为 "地址|显示名"，不带 | 时用域名当显示名。
+	option filter_sync '0'
+	list filter_url 'https://anti-ad.net/easylist.txt|anti-AD'
+	list filter_url 'https://adrules.top/dns.txt|AdRules DNS'
+	list filter_url 'https://gh-proxy.com/https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockfilters.txt|Adblock Filters'
