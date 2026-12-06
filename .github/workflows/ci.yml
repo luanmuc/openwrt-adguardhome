@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
+      - '.gitignore'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Shell, JS and Python regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install test dependencies
+        run: |
+          sudo apt-get update -qq
+          # bsdextrautils 提供 hexdump；busybox-static 提供测试脚本直接调用
+          # 的 busybox ash。缺少 hexdump 时把 busybox applet 链过去。
+          sudo apt-get install -y -qq shellcheck busybox-static bsdextrautils \
+            || sudo apt-get install -y -qq shellcheck busybox-static
+          if ! command -v hexdump >/dev/null 2>&1; then
+            sudo ln -sf /bin/busybox /usr/bin/hexdump
+          fi
+          hexdump -C /dev/null >/dev/null
+          shellcheck --version | head -1
+          node --version
+          python3 --version
+
+      - name: Shell syntax and shellcheck
+        run: |
+          fail=0
+          while IFS= read -r -d '' f; do
+            sh -n "$f" || { echo "语法错误: $f"; fail=1; }
+          done < <(find luci-app-adguardhome-tk/scripts luci-app-adguardhome-tk/root -type f -name '*.sh' -print0)
+          mapfile -d '' shells < <(find luci-app-adguardhome-tk/scripts luci-app-adguardhome-tk/root -type f -name '*.sh' -print0)
+          shellcheck -s sh -S error "${shells[@]}" || fail=1
+          exit "$fail"
+
+      - name: Run project test suite
+        run: bash luci-app-adguardhome-tk/scripts/test.sh unit

@@ -86,19 +86,19 @@ if [ "$PACKAGE" = luci-app-adguardhome-tk ]; then
     installed=$(apk info)
     for old in luci-app-adguardhome luci-i18n-adguardhome-zh-cn; do
         if printf '%s\n' "$installed" | grep -qx "$old"; then
-            if [ "$old" != luci-i18n-adguardhome-zh-cn ] || [ "$LANGUAGE" = zh-cn ]; then
-                set -- "$@" "$old"
-            fi
             legacy_packages="$legacy_packages $old"
         fi
     done
 fi
 
 echo "Installing..."
-apk add --allow-untrusted "$@"
+# 先移除旧包，再装新包。把旧包和新包放进同一次 apk add，两个包可能声明
+# 同一个文件，apk 会在解包阶段报冲突；旧包还会在 add 成功后立刻被 del，
+# 等于白装一次。
 if [ -n "$legacy_packages" ]; then
     apk del $legacy_packages
 fi
+apk add --allow-untrusted "$@"
 
 if [ "$LANGUAGE" = en ]; then
     installed=$(apk info)

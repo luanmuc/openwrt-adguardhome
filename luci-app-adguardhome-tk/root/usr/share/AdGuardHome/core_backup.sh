@@ -1,3 +1,4 @@
+# shellcheck shell=sh
 # 这些操作由更新器在同一把 flock 内调用, 快照内容只对本机管理员可读.
 
 regular_file() {
